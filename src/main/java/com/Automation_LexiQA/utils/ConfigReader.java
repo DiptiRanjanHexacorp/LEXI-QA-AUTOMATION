@@ -33,7 +33,5 @@ public class ConfigReader
     }
 
 }
-
-
-//Reads environment configs
+//Reads environment configuration information
 //Use cases:URL,Browser,Timeouts,Environment (QA/UAT/PROD)

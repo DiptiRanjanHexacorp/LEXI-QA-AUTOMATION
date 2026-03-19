@@ -9,14 +9,14 @@ import com.Automation_LexiQA.utils.LoggerUtils;
 
 public class BaseTest 
 {
-    public static WebDriver driver;
+	public static WebDriver driver;
 
     @BeforeMethod
     public void setUp() 
     {
         LoggerUtils.info("Initializing test setup");
 
-        // Read config
+        // Read configuration
         String browser = ConfigReader.getProperty("browser");
         String url = ConfigReader.getProperty("app.url");
         String maximize = ConfigReader.getProperty("window.maximize");

@@ -1,20 +1,25 @@
 <suite name="LexiQA Test Suite" parallel="false">
 <listeners>
-    <listener class-name="com.Automation_LexiQA.utils.ExtentListener"/>
+    <listener class-name="com.Automation_LexiQA.utils.TestListener"/>
 </listeners>
     <test name="Applicant Workflow Test">
         <classes>
             <class name="com.Automation_LexiQA.test.ApplicantWorkflowTest"/>
         </classes>
     </test>
-    <test name="Checklist Test">
+    <test name="Checklist Workflow Test">
         <classes>
             <class name="com.Automation_LexiQA.test.ChecklistApplicantExistingTest"/>
         </classes>
     </test>
-    <test name="Add Applicant Document Test">
+    <test name="Add Applicant Document Workflow Test">
         <classes>
             <class name="com.Automation_LexiQA.test.AddApplicantDocumentTest"/>
+        </classes>
+    </test>
+     <test name="Add Category Workflow Test">
+        <classes>
+            <class name="com.Automation_LexiQA.test.CategoryRuleConfigurationTest"/>
         </classes>
     </test>
 </suite>

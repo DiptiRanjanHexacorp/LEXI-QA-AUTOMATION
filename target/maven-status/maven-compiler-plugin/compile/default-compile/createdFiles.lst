@@ -1,0 +1,13 @@
+com\Automation_LexiQA\pages\ChecklistApplicantExistingPage.class
+com\Automation_LexiQA\pages\AddApplicantDocumentPage.class
+com\Automation_LexiQA\pages\CategoryRuleConfigurationPage.class
+com\Automation_LexiQA\utils\ExcelUtils.class
+com\Automation_LexiQA\utils\LoggerUtils.class
+com\Automation_LexiQA\pages\ApplicantWorkflowPage.class
+com\Automation_LexiQA_core\BaseTest.class
+com\Automation_LexiQA\utils\DriverFactory.class
+com\Automation_LexiQA\utils\ConfigReader.class
+com\Automation_LexiQA\utils\TestListener.class
+com\Automation_LexiQA\utils\ExtentManager.class
+com\Automation_LexiQA\utils\WaitUtils.class
+com\Automation_LexiQA\utils\ScreenshotUtils.class

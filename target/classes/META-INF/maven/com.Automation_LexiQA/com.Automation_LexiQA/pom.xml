@@ -17,7 +17,6 @@
     <groupId>org.testng</groupId>
     <artifactId>testng</artifactId>
     <version>7.10.1</version>
-    <scope>test</scope>
   </dependency>
   <!-- Source: https://mvnrepository.com/artifact/io.github.bonigarcia/webdrivermanager -->
   <dependency>
@@ -43,4 +42,19 @@
     <version>5.1.1</version>
 </dependency>
   </dependencies>
+  <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.2.5</version>
+
+            <configuration>
+                <suiteXmlFiles>
+                    <suiteXmlFile>src/test/resources/testexecution_suite/testng-regression.xml</suiteXmlFile>
+                </suiteXmlFiles>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
 </project>

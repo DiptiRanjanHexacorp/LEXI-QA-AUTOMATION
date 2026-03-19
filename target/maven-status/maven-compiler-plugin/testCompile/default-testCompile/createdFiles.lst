@@ -1,0 +1,5 @@
+com\Automation_LexiQA\test\ChecklistApplicantExistingTest.class
+com\Automation_LexiQA\test\AddApplicantDocumentTest.class
+com\Automation_LexiQA\test\CategoryRuleConfigurationTest.class
+com\Automation_LexiQA\central\Testcase_commonscript.class
+com\Automation_LexiQA\test\ApplicantWorkflowTest.class

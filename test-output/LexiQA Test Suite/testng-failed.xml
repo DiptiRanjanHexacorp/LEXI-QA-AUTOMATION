@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [LexiQA Test Suite]">
-  <test thread-count="5" name="Add Applicant Document Test(failed)">
+  <listeners>
+    <listener class-name="com.Automation_LexiQA.utils.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Checklist Workflow Test(failed)">
     <classes>
-      <class name="com.Automation_LexiQA.test.AddApplicantDocumentTest">
+      <class name="com.Automation_LexiQA.test.ChecklistApplicantExistingTest">
         <methods>
+          <include name="validateChecklist" invocation-numbers="0 1 2 3 4"/>
           <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="validateAddApplicantDocumentPage"/>
         </methods>
-      </class> <!-- com.Automation_LexiQA.test.AddApplicantDocumentTest -->
+      </class> <!-- com.Automation_LexiQA.test.ChecklistApplicantExistingTest -->
     </classes>
-  </test> <!-- Add Applicant Document Test(failed) -->
+  </test> <!-- Checklist Workflow Test(failed) -->
 </suite> <!-- Failed suite [LexiQA Test Suite] -->

@@ -1,0 +1,24 @@
+<suite name="LexiQA Regression Suite" parallel="false">
+
+    <listeners>
+        <listener class-name="com.Automation_LexiQA.utils.TestListener"/>
+    </listeners>
+
+    <test name="Regression Testing">
+
+        <groups>
+            <run>
+                <include name="Regression Testing"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="com.Automation_LexiQA.test.ApplicantWorkflowTest"/>
+            <class name="com.Automation_LexiQA.test.ChecklistApplicantExistingTest"/>
+            <class name="com.Automation_LexiQA.test.AddApplicantDocumentTest"/>
+            <class name="com.Automation_LexiQA.test.CategoryRuleConfigurationTest"/>
+        </classes>
+
+    </test>
+
+</suite>
