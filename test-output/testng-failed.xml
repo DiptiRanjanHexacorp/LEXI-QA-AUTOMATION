@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Failed suite [LexiQA Test Suite]">
-  <listeners>
-    <listener class-name="com.Automation_LexiQA.utils.TestListener"/>
-  </listeners>
-  <test thread-count="5" name="Checklist Workflow Test(failed)">
+<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.Automation_LexiQA.test.ChecklistApplicantExistingTest">
+      <class name="com.Automation_LexiQA.central.Testcase_commonscript">
         <methods>
-          <include name="validateChecklist" invocation-numbers="0 1 2 3 4"/>
-          <include name="setUp"/>
-          <include name="tearDown"/>
+          <include name="ApplicantWorkflowTestcase"/>
+          <include name="RuleConfiguration_Rule"/>
+          <include name="validateChecklist"/>
+          <include name="validateAddApplicantDocumentPage"/>
+          <include name="Ruleconfiguration_Category"/>
+          <include name="RuleConfiguration_RuleGroups"/>
         </methods>
-      </class> <!-- com.Automation_LexiQA.test.ChecklistApplicantExistingTest -->
+      </class> <!-- com.Automation_LexiQA.central.Testcase_commonscript -->
     </classes>
-  </test> <!-- Checklist Workflow Test(failed) -->
-</suite> <!-- Failed suite [LexiQA Test Suite] -->
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

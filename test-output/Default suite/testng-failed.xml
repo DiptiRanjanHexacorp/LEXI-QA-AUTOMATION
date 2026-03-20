@@ -3,13 +3,16 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.Automation_LexiQA.central.Testcase">
+      <class name="com.Automation_LexiQA.central.Testcase_commonscript">
         <methods>
-          <include name="setUp"/>
-          <include name="tearDown"/>
-          <include name="TestCase_001"/>
+          <include name="ApplicantWorkflowTestcase"/>
+          <include name="RuleConfiguration_Rule"/>
+          <include name="validateChecklist"/>
+          <include name="validateAddApplicantDocumentPage"/>
+          <include name="Ruleconfiguration_Category"/>
+          <include name="RuleConfiguration_RuleGroups"/>
         </methods>
-      </class> <!-- com.Automation_LexiQA.central.Testcase -->
+      </class> <!-- com.Automation_LexiQA.central.Testcase_commonscript -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

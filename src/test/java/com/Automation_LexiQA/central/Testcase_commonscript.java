@@ -152,9 +152,9 @@ public class Testcase_commonscript
 					e.printStackTrace();
 				}
 		}
-			//Rule configuration scenarios
+			//Rule configuration scenarios category creation
 			@Test (priority = 4,groups = "Regression Testing",dependsOnMethods = "validateAddApplicantDocumentPage")
-			public void Ruleconfiguration()
+			public void Ruleconfiguration_Category()
 			{
 				driver.findElement(By.xpath("//div[@class=\"menu-item dropdown\"]")).click();
 				driver.findElement(By.xpath("//a[text()='Category']")).click();
@@ -192,8 +192,171 @@ public class Testcase_commonscript
 				driver.findElement(By.xpath("//input[@id=\"categoryName\"]")).sendKeys("Sponsor");
 				driver.findElement(By.xpath("//textarea[@id=\"description\"]")).sendKeys("This rule is applicable for premium customers");
 				driver.findElement(By.xpath("(//button[@type=\"button\"])[2]")).click();
-				
-				
-				
 			}
-	}
+				//Rule configuration scenarios rule creation
+				@Test (priority = 5,groups = "Regression Testing",dependsOnMethods = "Ruleconfiguration_Category")
+				public void RuleConfiguration_Rule()
+				{
+					driver.findElement(By.xpath("//div[@class=\"menu-item dropdown\"]")).click();
+					driver.findElement(By.xpath("//a[text()=\"Rules\"]")).click();
+					try 
+					{
+						Thread.sleep(3000);
+					} catch (InterruptedException e) 
+					{
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					//Url validation
+					String actualUrl=driver.getCurrentUrl();
+					String expectedUrl="http://10.10.20.11:3000/rules/list";
+					Assert.assertEquals(actualUrl, expectedUrl);
+					System.out.println("Url validated successfully on the rule configurtaion page for Rules");
+					
+					//Header validation
+					String actualheader=driver.findElement(By.xpath("//h5[text()=\"Rules\"]")).getText();
+					String expectedheader="Rules";
+					Assert.assertEquals(actualheader, expectedheader);
+					System.out.println("Header validated successfully on the rule configurtaion page for Rules");	
+					
+					driver.findElement(By.xpath("(//button[@class=\"btn btn-add\"])[1]")).click();
+					
+					//Url validation on create page
+					String actualUrlrule=driver.getCurrentUrl();
+					String expectedUrlrule="http://10.10.20.11:3000/rules/create";
+					Assert.assertEquals(actualUrlrule, expectedUrlrule);
+					System.out.println("Url validated successfully on the Rules page");
+					
+					//Header validation
+					String actualheaderrule=driver.findElement(By.xpath("//h5[text()=\"Create New Rule\"]")).getText();
+					String expectedheaderrule="Create New Rule";
+					Assert.assertEquals(actualheaderrule, expectedheaderrule);
+					System.out.println("Header validated successfully on the rule page");
+					
+					driver.findElement(By.xpath("//input[@id=\"ruleName\"]")).sendKeys("Vacation");
+					driver.findElement(By.xpath("//input[@id=\"description\"]")).sendKeys("This rule is for vacation");
+					WebElement priority=driver.findElement(By.xpath("//select[@id=\"priority\"]"));
+					priority.click();
+					Select s=new Select(priority);
+					s.selectByVisibleText("1");
+				    WebElement severity=driver.findElement(By.xpath("//select[@id=\"severity\"]"));
+				    severity.click();
+				    Select s1=new Select(severity);
+				    s1.selectByVisibleText("High");
+				    WebElement category=driver.findElement(By.xpath("//select[@id=\"categoryId\"]"));
+				    category.click();
+				    Select s2=new Select(category);
+				    s2.selectByVisibleText("Sponsor");
+				    WebElement type= driver.findElement(By.xpath("//select[@id=\"type\"]"));
+				    type.click();
+				    Select s3=new Select(type);
+				    s3.selectByVisibleText("Non-standard");
+				    driver.findElement(By.xpath("//textarea[@id=\"prompt\"]")).
+				    sendKeys("Step 1: Presence Check\r\n"
+				    		+ "Requirement: The Vacation Start Date and End Date fields must not be empty or null.\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If Start Date is missing → set violated: true and reason: \"Vacation Start Date is missing\"\r\n"
+				    		+ "\r\n"
+				    		+ "If End Date is missing → set violated: true and reason: \"Vacation End Date is missing\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 2: Format & Component Validation\r\n"
+				    		+ "Target Format: MM/DD/YYYY (8 digits with separators)\r\n"
+				    		+ "\r\n"
+				    		+ "Logical Constraints:\r\n"
+				    		+ "\r\n"
+				    		+ "Month (MM): Must be between 01 and 12\r\n"
+				    		+ "\r\n"
+				    		+ "Day (DD): Must be valid for the specific month and year (consider leap years)\r\n"
+				    		+ "\r\n"
+				    		+ "Year (YYYY): Must be a 4-digit numeric value\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If either Start Date or End Date format is incorrect → set violated: true and reason: \"Invalid date format\"\r\n"
+				    		+ "\r\n"
+				    		+ "If date is logically invalid (e.g., 02/30/2025) → set violated: true and reason: \"Invalid calendar date\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 3: Date Range Validation\r\n"
+				    		+ "Requirement: Vacation Start Date must be less than or equal to End Date\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If Start Date > End Date → set violated: true and reason: \"Start Date cannot be after End Date\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 4: Past Date Restriction (Optional based on policy)\r\n"
+				    		+ "Requirement: Vacation Start Date should not be in the past (compared to current date)\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If Start Date is before today → set violated: true and reason: \"Vacation cannot start in the past\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 5: Maximum Duration Validation\r\n"
+				    		+ "Requirement: Vacation duration must not exceed allowed limit (e.g., 30 days)\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If duration > allowed limit → set violated: true and reason: \"Vacation exceeds maximum allowed duration\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 6: Overlapping Vacation Check\r\n"
+				    		+ "Requirement: Vacation dates must not overlap with existing approved leaves\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If overlapping detected → set violated: true and reason: \"Vacation dates overlap with existing leave\"\r\n"
+				    		+ "\r\n"
+				    		+ "Step 7: Weekend/Holiday Rule (Optional)\r\n"
+				    		+ "Requirement: Vacation should follow company rules regarding weekends/holidays\r\n"
+				    		+ "\r\n"
+				    		+ "Violation:\r\n"
+				    		+ "\r\n"
+				    		+ "If rules are violated → set violated: true and reason: \"Vacation includes restricted days (weekends/holidays)\"");
+				    
+				    driver.findElement(By.xpath("//button[text()=\"Submit\"]")).click();
+				    }
+				
+				//Rule configuration scenarios Rule groups creation
+				@Test (priority = 6,groups = "Regression Testing",dependsOnMethods = "RuleConfiguration_Rule")
+				public void RuleConfiguration_RuleGroups()
+				{
+					driver.findElement(By.xpath("//div[@class=\"menu-item dropdown\"]")).click();
+					driver.findElement(By.xpath("//a[text()=\"Rule Groups\"]")).click();
+					try 
+					{
+						Thread.sleep(3000);
+					} catch (InterruptedException e) 
+					{
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					//Url validation
+					String actualUrl=driver.getCurrentUrl();
+					String expectedUrl="http://10.10.20.11:3000/rule-group/list";
+					Assert.assertEquals(actualUrl, expectedUrl);
+					System.out.println("Url validated successfully on the rule configurtaion page for Rule Groups");
+					
+					//Header validation
+					String actualheader=driver.findElement(By.xpath("//h5[text()=\"Rule Groups\"]")).getText();
+					String expectedheader="Rule Groups";
+					Assert.assertEquals(actualheader, expectedheader);
+					System.out.println("Header validated successfully on the rule configurtaion page for Rule Groups");	
+					
+					driver.findElement(By.xpath("//button[@class=\"btn btn-add\"]")).click();
+					
+					//Url validation on create page
+					String actualUrlrule=driver.getCurrentUrl();
+					String expectedUrlrule="http://10.10.20.11:3000/rule-group/create";
+					Assert.assertEquals(actualUrlrule, expectedUrlrule);
+					System.out.println("Url validated successfully on the Rules page");
+					
+					//Header validation
+					String actualheaderrule=driver.findElement(By.xpath("//h5[text()=\"Create Rule Group\"]")).getText();
+					String expectedheaderrule="Create Rule Group";
+					Assert.assertEquals(actualheaderrule, expectedheaderrule);
+					System.out.println("Header validated successfully on the rule page");
+					
+					driver.findElement(By.xpath("//input[@id=\"ruleName\"]")).sendKeys("H1-EAD");
+					driver.findElement(By.xpath("//textarea[@id=\"description\"]")).sendKeys("Trial prupose");
+					driver.findElement(By.xpath("//button[text()=\"Submit\"]")).click();
+			}
+}
